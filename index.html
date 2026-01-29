@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ordo Zitae | Compendium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Share+Tech+Mono&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            
+            <a href="https://lux-vtt.netlify.app" target="_blank" class="brand-link">
+                <div class="icon-box">
+                    <i class="fas fa-biohazard"></i>
+                </div>
+                <div class="brand-text">
+                    <h2 class="default-text">ORDO ZITAE</h2>
+                    <h2 class="hover-text">LUX VTT</h2>
+                    <span>COMPENDIUM v.1.9</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu">
+                <button class="nav-btn active" onclick="app.openTab('main')">
+                    <i class="fas fa-user-secret"></i> Principal
+                </button>
+                <button class="nav-btn" onclick="app.openTab('pericias')">
+                    <i class="fas fa-dice-d20"></i> Perícias
+                </button>
+                <button class="nav-btn" onclick="app.openTab('inventario')">
+                    <i class="fas fa-briefcase"></i> Inventário
+                </button>
+                <button class="nav-btn" onclick="app.openTab('rituais')">
+                    <i class="fas fa-book-dead"></i> Rituais
+                </button>
+                <button class="nav-btn" onclick="app.openTab('habilidades')">
+                    <i class="fas fa-bolt"></i> Habilidades
+                </button>
+            </nav>
+
+            <a href="https://oz-mobi.netlify.app" class="btn-mobile-mode">
+                <i class="fas fa-mobile-alt"></i> Versão Mobile
+            </a>
+
+            <div class="quick-dice-panel">
+                <div class="dice-header">
+                    <h3><i class="fas fa-dice"></i> ROLAGEM</h3>
+                    <button class="btn-icon small" onclick="app.clearLog()" title="Limpar"><i class="fas fa-eraser"></i></button>
+                </div>
+                <div class="dice-grid">
+                    <button onclick="app.rollDice('1d4')">d4</button>
+                    <button onclick="app.rollDice('1d6')">d6</button>
+                    <button onclick="app.rollDice('1d8')">d8</button>
+                    <button onclick="app.rollDice('1d10')">d10</button>
+                    <button onclick="app.rollDice('1d12')">d12</button>
+                    <button onclick="app.rollDice('1d20')">d20</button>
+                </div>
+                <div id="dice-log" class="dice-log"></div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn-danger" onclick="app.resetSheet()"><i class="fas fa-trash"></i> Reset</button>
+                <button class="btn-save" onclick="app.saveSheet()"><i class="fas fa-save"></i> Salvar</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="char-header">
+                <div class="char-identity">
+                    <input type="text" id="char_name" placeholder="NOME DO AGENTE" class="big-input">
+                    <div class="identity-row">
+                        <select id="char_class" onchange="app.calcStats()">
+                            <option value="mundano">Mundano</option>
+                            <option value="combatente">Combatente</option>
+                            <option value="especialista">Especialista</option>
+                            <option value="ocultista">Ocultista</option>
+                        </select>
+                        <select id="char_origin" onchange="app.updateOrigin()">
+                            </select>
+                        <select id="char_nex" onchange="app.calcStats()">
+                            </select>
+                    </div>
+                </div>
+                
+                <div class="vitals-bar-container">
+                    <div class="vital-box hp">
+                        <div class="label">PV <span id="pv-total">0</span></div>
+                        <div class="bar-bg"><div id="bar-pv" class="bar-fill"></div></div>
+                        <div class="inputs">
+                            <input type="number" id="pv_curr" placeholder="Atu">
+                            <button onclick="app.modStat('pv', -1)">-</button>
+                            <button onclick="app.modStat('pv', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="vital-box san">
+                        <div class="label">SAN <span id="san-total">0</span></div>
+                        <div class="bar-bg"><div id="bar-san" class="bar-fill"></div></div>
+                        <div class="inputs">
+                            <input type="number" id="san_curr" placeholder="Atu">
+                            <button onclick="app.modStat('san', -1)">-</button>
+                            <button onclick="app.modStat('san', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="vital-box pe">
+                        <div class="label">PE <span id="pe-total">0</span></div>
+                        <div class="bar-bg"><div id="bar-pe" class="bar-fill"></div></div>
+                        <div class="inputs">
+                            <input type="number" id="pe_curr" placeholder="Atu">
+                            <button onclick="app.modStat('pe', -1)">-</button>
+                            <button onclick="app.modStat('pe', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="tab-container">
+                
+                <section id="tab-main" class="tab-content active">
+                    <div class="dashboard-grid">
+                        
+                        <div class="panel attributes-panel">
+                            <h3>ATRIBUTOS</h3>
+                            <div class="hex-grid">
+                                <div class="hex-wrapper">
+                                    <div class="hex-row">
+                                        <div class="hex">
+                                            <input type="number" id="attr_agi" value="1" onchange="app.calcStats()">
+                                            <span class="hex-label">AGI</span>
+                                        </div>
+                                        <div class="hex">
+                                            <input type="number" id="attr_for" value="1" onchange="app.calcStats()">
+                                            <span class="hex-label">FOR</span>
+                                        </div>
+                                    </div>
+                                    <div class="hex-row center">
+                                        <div class="hex">
+                                            <input type="number" id="attr_int" value="1" onchange="app.calcStats()">
+                                            <span class="hex-label">INT</span>
+                                        </div>
+                                    </div>
+                                    <div class="hex-row">
+                                        <div class="hex">
+                                            <input type="number" id="attr_pre" value="1" onchange="app.calcStats()">
+                                            <span class="hex-label">PRE</span>
+                                        </div>
+                                        <div class="hex">
+                                            <input type="number" id="attr_vig" value="1" onchange="app.calcStats()">
+                                            <span class="hex-label">VIG</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel stats-panel">
+                            <h3>ESTATÍSTICAS</h3>
+                            <div class="stat-row">
+                                <div class="stat-card">
+                                    <div class="stat-val" id="defesa-val">10</div>
+                                    <div class="stat-label">DEFESA</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-val" id="esquiva-val">0</div>
+                                    <div class="stat-label">ESQUIVA</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-val" id="dt-rituals">10</div>
+                                    <div class="stat-label">DT RITUAIS</div>
+                                </div>
+                            </div>
+                            <div class="protection-list">
+                                <h4>Proteções Equipadas</h4>
+                                <div id="equipped-protection-list" style="color:#aaa; font-size:0.9rem;">Nenhuma.</div>
+                            </div>
+                        </div>
+
+                        <div class="panel info-panel">
+                            <h3>DETALHES</h3>
+                            <div class="info-block">
+                                <label>Origem:</label>
+                                <p id="origin-desc" style="font-size:0.9rem; color:#fff;">Selecione uma origem.</p>
+                            </div>
+                            <div class="info-block">
+                                <label>Limite de PE / Rodada:</label>
+                                <span class="big-highlight" id="limit-pe" style="color:#eab308; font-size:1.5rem; font-weight:bold;">1</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tab-pericias" class="tab-content">
+                    <div class="panel">
+                        <div class="panel-header-row">
+                            <h3>PERÍCIAS</h3>
+                            <div class="legend">
+                                <span><span class="color-dot l"></span> Leigo (+0)</span>
+                                <span><span class="color-dot t"></span> Treinado (+5)</span>
+                                <span><span class="color-dot v"></span> Veterano (+10)</span>
+                                <span><span class="color-dot e"></span> Expert (+15)</span>
+                            </div>
+                        </div>
+                        <div class="skills-grid" id="skills-container"></div>
+                    </div>
+                </section>
+
+                <section id="tab-inventario" class="tab-content">
+                    <div class="inventory-layout">
+                        <div class="panel inventory-main">
+                            <div class="panel-header-row">
+                                <h3>MOCHILA</h3>
+                                <div class="load-display">Carga: <span id="load-val">0</span> / <span id="load-max">5</span></div>
+                            </div>
+                            <div class="add-item-bar">
+                                <select id="db-item-select"><option value="">-- Selecione do Livro --</option></select>
+                                <button onclick="app.addItemDB()"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div id="inventory-list" class="scrollable-list"></div>
+                            <button class="btn-text" onclick="app.addCustomItem()">+ Item Personalizado</button>
+                        </div>
+                        <div class="panel inventory-weapons">
+                            <h3>ARMAS & ATAQUES</h3>
+                            <div id="attacks-list"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tab-rituais" class="tab-content">
+                    <div class="panel">
+                        <div class="panel-header-row">
+                            <h3>GRIMÓRIO</h3>
+                            <div class="add-rit-bar">
+                                <select id="db-ritual-select"><option>-- Adicionar Ritual --</option></select>
+                                <button onclick="app.addRitualDB()"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                        <div class="rituals-grid" id="rituals-list"></div>
+                    </div>
+                </section>
+
+                <section id="tab-habilidades" class="tab-content">
+                    <div class="panel">
+                        <h3>PODERES & HABILIDADES</h3>
+                        <div class="add-rit-bar">
+                            <select id="db-ability-select"><option>-- Adicionar Poder --</option></select>
+                            <button onclick="app.addAbilityDB()"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div id="abilities-list" class="ability-column"></div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
